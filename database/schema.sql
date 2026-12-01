@@ -4,9 +4,7 @@ CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
 USE shiksha_vertex;
-
-
--- Admins Table
+ 
 CREATE TABLE IF NOT EXISTS admins (
     admin_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
@@ -15,8 +13,6 @@ CREATE TABLE IF NOT EXISTS admins (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-
--- Courses Table
 CREATE TABLE IF NOT EXISTS courses (
     course_id INT AUTO_INCREMENT PRIMARY KEY,
     course_name VARCHAR(180) NOT NULL,
@@ -26,9 +22,7 @@ CREATE TABLE IF NOT EXISTS courses (
     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-
--- Students Table
+ 
 CREATE TABLE IF NOT EXISTS students (
     student_id INT AUTO_INCREMENT PRIMARY KEY,
     student_name VARCHAR(180) NOT NULL,
@@ -45,9 +39,7 @@ CREATE TABLE IF NOT EXISTS students (
         REFERENCES courses(course_id)
         ON DELETE SET NULL
 );
-
-
--- Certificate Templates Table
+ 
 CREATE TABLE IF NOT EXISTS certificate_templates (
     template_id INT AUTO_INCREMENT PRIMARY KEY,
     template_name VARCHAR(180) NOT NULL,
@@ -56,9 +48,7 @@ CREATE TABLE IF NOT EXISTS certificate_templates (
     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-
--- Generated Certificates Table
+ 
 CREATE TABLE IF NOT EXISTS generated_certificates (
     certificate_id INT AUTO_INCREMENT PRIMARY KEY,
     certificate_number VARCHAR(100) NOT NULL UNIQUE,
