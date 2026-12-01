@@ -1,0 +1,20 @@
+USE shiksha_vertex;
+
+SHOW TABLES;
+
+DESCRIBE admins;
+DESCRIBE courses;
+DESCRIBE students;
+DESCRIBE certificate_templates;
+DESCRIBE generated_certificates;
+ 
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    CONSTRAINT_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'shiksha_vertex'
+  AND REFERENCED_TABLE_NAME IS NOT NULL
+ORDER BY TABLE_NAME, COLUMN_NAME;

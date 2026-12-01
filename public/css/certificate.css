@@ -1,0 +1,130 @@
+@page landscapePage {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@page portraitPage {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.certificate {
+  position: relative;
+  width: 297mm;
+  height: 210mm;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #fff;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.certificate.landscape {
+  page: landscapePage;
+}
+
+.certificate.portrait {
+  page: portraitPage;
+  width: 210mm;
+  height: 297mm;
+}
+ 
+.student-name {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 76%;
+  text-align: center;
+  color: #292929;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34pt;
+  font-weight: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+ 
+.course-name {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76%;
+  text-align: center;
+  color: #292929;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22pt;
+  font-weight: bold;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+ 
+.completion-date {
+  position: absolute;
+  top: 67%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  text-align: center;
+  color: #333;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12pt;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.certificate-number {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  text-align: center;
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media print {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .certificate {
+    margin: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+@media screen {
+  .certificate {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+}
