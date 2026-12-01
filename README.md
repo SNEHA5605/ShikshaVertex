@@ -49,9 +49,7 @@ This project is configured for the `shiksha_vertex` database and the five-table 
 5. Generate a certificate and open the generated printable HTML file. Use the browser print dialog to save it as PDF.
 6. Confirm dashboard totals and Generated Certificates list.
 
-## Bulk CSV format
-
-Required header: `student_name`. Optional headers: `email`, `mobile`, `enrollment_id`, `batch`. A sample file is available at `/sample-students.csv`. Current upload limit is 5 MB. The importer reports row-level rejects; successful rows are committed together as one import request.
+ 
 
 ## API overview
 
@@ -63,6 +61,6 @@ Required header: `student_name`. Optional headers: `email`, `mobile`, `enrollmen
 - `GET /api/certificates`, `POST /api/certificates/generate`
 - `GET /api/health`
 
-All management APIs except login/logout/session/health require an authenticated session. Postman requests must retain the `shiksha.sid` cookie after login.
+ 
 
  
